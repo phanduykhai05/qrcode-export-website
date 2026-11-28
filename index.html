@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#183e35" />
+    <meta
+      name="description"
+      content="Tạo mã QR tĩnh không hết hạn, chèn logo và tải ảnh PNG hoặc SVG chất lượng cao."
+    />
+    <title>QR Studio — Công cụ tạo mã QR</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="assets/qrcode.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Trang chủ QR Studio">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM20 15h1v6h-6v-1"
+            />
+          </svg>
+        </span>
+        <span class="brand-title">QR Studio<span>Công cụ tạo mã QR</span></span>
+      </a>
+      <button class="text-button" id="help-button">
+        <span class="help-icon" aria-hidden="true">?</span> Hướng dẫn sử dụng
+      </button>
+    </header>
+
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Tạo mã QR mang dấu ấn <em>của bạn.</em></h1>
+          <p>Thêm đường dẫn, chèn logo và tải mã QR theo cách riêng.</p>
+        </div>
+        <div class="permanent-badge">
+          <span aria-hidden="true">∞</span>
+          <div>Không hết hạn<small>Không giới hạn lượt quét</small></div>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <section class="editor panel" aria-labelledby="editor-title">
+          <div class="panel-heading">
+            <h2 id="editor-title">Tùy chỉnh mã QR</h2>
+            <button
+              class="reset-button"
+              id="reset-button"
+              title="Khôi phục cài đặt ban đầu"
+            >
+              <span aria-hidden="true">↺</span> Đặt lại
+            </button>
+          </div>
+          <div class="editor-section content-section">
+            <h3>Nội dung mã QR</h3>
+            <div class="content-tabs" role="tablist" aria-label="Loại nội dung">
+              <button
+                id="url-tab"
+                class="content-tab active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="url-panel"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="m10 13 4-4m-6 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2 1 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0"
+                  /></svg
+                >Website
+              </button>
+              <button
+                id="text-tab"
+                class="content-tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="text-panel"
+                tabindex="-1"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 5h16M12 5v14M8 19h8" /></svg
+                >Văn bản
+              </button>
+            </div>
+            <div id="url-panel" role="tabpanel" aria-labelledby="url-tab">
+              <label for="url-input">Đường dẫn website</label>
+              <div class="input-shell">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <path
+                    d="M3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18"
+                  /></svg
+                ><input
+                  id="url-input"
+                  type="text"
+                  inputmode="url"
+                  autocomplete="url"
+                  spellcheck="false"
+                  value=""
+                  aria-describedby="content-hint input-error"
+                />
+              </div>
+            </div>
+            <div
+              id="text-panel"
+              role="tabpanel"
+              aria-labelledby="text-tab"
+              hidden
+            >
+              <label for="text-input">Nội dung văn bản</label
+              ><textarea
+                id="text-input"
+                rows="3"
+                placeholder="Nhập nội dung bạn muốn chia sẻ…"
+                aria-describedby="content-hint input-error"
+              ></textarea>
+            </div>
+            <p class="field-hint" id="content-hint">
+              Mã QR mở trực tiếp đường dẫn bạn nhập.
+            </p>
+            <p class="field-error" id="input-error" role="alert" hidden></p>
+          </div>
+
+          <div class="editor-section">
+            <h3>Kiểu dáng & màu sắc</h3>
+            <div
+              class="style-options"
+              role="group"
+              aria-label="Kiểu dáng mã QR"
+            >
+              <button
+                class="style-option selected"
+                data-style="dots"
+                aria-pressed="true"
+              >
+                <span class="pattern pattern-dots" aria-hidden="true"></span
+                ><span>Chấm tròn</span
+                ><span class="selection-check" aria-hidden="true">✓</span>
+              </button>
+              <button
+                class="style-option"
+                data-style="rounded"
+                aria-pressed="false"
+              >
+                <span class="pattern pattern-rounded" aria-hidden="true"></span
+                ><span>Bo góc</span
+                ><span class="selection-check" aria-hidden="true">✓</span>
+              </button>
+              <button
+                class="style-option"
+                data-style="square"
+                aria-pressed="false"
+              >
+                <span class="pattern pattern-square" aria-hidden="true"></span
+                ><span>Ô vuông</span
+                ><span class="selection-check" aria-hidden="true">✓</span>
+              </button>
+            </div>
+            <div class="color-row">
+              <span>Màu mã QR</span>
+              <div class="color-options" role="group" aria-label="Màu mã QR">
+                <button
+                  class="swatch selected"
+                  data-color="#183e35"
+                  style="--swatch: #183e35"
+                  aria-label="Xanh rêu"
+                  aria-pressed="true"
+                ></button
+                ><button
+                  class="swatch"
+                  data-color="#111111"
+                  style="--swatch: #111111"
+                  aria-label="Đen"
+                  aria-pressed="false"
+                ></button
+                ><button
+                  class="swatch"
+                  data-color="#253c73"
+                  style="--swatch: #253c73"
+                  aria-label="Xanh biển"
+                  aria-pressed="false"
+                ></button
+                ><button
+                  class="swatch"
+                  data-color="#943b37"
+                  style="--swatch: #943b37"
+                  aria-label="Đỏ gạch"
+                  aria-pressed="false"
+                ></button
+                ><label class="custom-color" title="Chọn màu riêng"
+                  ><input
+                    type="color"
+                    id="custom-color"
+                    value="#183e35"
+                    aria-label="Chọn màu riêng"
+                  /><span aria-hidden="true">+</span></label
+                >
+              </div>
+            </div>
+            <p class="field-error" id="color-error" role="alert" hidden>
+              Hãy chọn màu đậm hơn để mã dễ quét trên nền trắng.
+            </p>
+          </div>
+
+          <div class="editor-section logo-section">
+            <div class="section-heading">
+              <h3>Logo ở giữa mã</h3>
+              <label class="toggle"
+                ><input
+                  id="logo-enabled"
+                  type="checkbox"
+                  checked
+                  aria-label="Hiển thị logo" /><span></span
+              ></label>
+            </div>
+            <div id="logo-controls">
+              <div class="logo-upload" id="drop-zone">
+                <div class="logo-thumbnail">
+                  <svg
+                    id="logo-placeholder"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                    <circle cx="8" cy="8" r="1.5" />
+                    <path d="m3 17 5-5 4 4 4-6 5 7" />
+                  </svg>
+                  <img id="logo-thumbnail" alt="Logo đã chọn" hidden />
+                </div>
+                <div class="logo-description">
+                  <strong id="logo-name">Chưa chọn logo</strong
+                  ><span>PNG, JPG, WebP · Tối đa 5 MB</span>
+                </div>
+                <button class="small-button" id="upload-button">
+                  Chọn logo</button
+                ><input
+                  type="file"
+                  id="logo-file"
+                  accept="image/png,image/jpeg,image/webp"
+                  hidden
+                />
+              </div>
+              <div class="range-row">
+                <label for="logo-size">Kích thước logo</label
+                ><input
+                  type="range"
+                  id="logo-size"
+                  min="16"
+                  max="24"
+                  value="22"
+                /><output id="logo-size-value" for="logo-size">22%</output>
+              </div>
+            </div>
+            <p class="field-error" id="logo-error" role="alert" hidden></p>
+          </div>
+        </section>
+
+        <section class="preview-column" aria-labelledby="preview-title">
+          <div class="preview-panel panel">
+            <div class="preview-heading">
+              <h2 id="preview-title">Xem trước</h2>
+              <span class="live-label"><span></span> Cập nhật trực tiếp</span>
+            </div>
+            <div class="preview-stage">
+              <span class="corner corner-tl" aria-hidden="true"></span
+              ><span class="corner corner-tr" aria-hidden="true"></span
+              ><span class="corner corner-bl" aria-hidden="true"></span
+              ><span class="corner corner-br" aria-hidden="true"></span>
+              <div class="qr-paper">
+                <div
+                  id="qr-preview"
+                  role="img"
+                  aria-label="Xem trước mã QR"
+                  hidden
+                ></div>
+                <div class="preview-unavailable" id="preview-unavailable">
+                  Nhập nội dung hợp lệ<br />để tạo mã QR
+                </div>
+              </div>
+            </div>
+            <div class="preview-caption" id="preview-caption" hidden>
+              <span class="caption-icon" aria-hidden="true">⌁</span
+              ><span id="preview-destination"></span>
+            </div>
+            <div class="export-settings">
+              <div>
+                <label for="export-format">Định dạng</label
+                ><select id="export-format">
+                  <option value="png">PNG · Hình ảnh</option>
+                  <option value="svg">SVG · Vector</option>
+                </select>
+              </div>
+              <div id="resolution-field">
+                <label for="export-size">Độ phân giải</label
+                ><select id="export-size">
+                  <option value="1024">1024 × 1024 px</option>
+                  <option value="2048" selected>2048 × 2048 px</option>
+                  <option value="4096">4096 × 4096 px</option>
+                </select>
+              </div>
+            </div>
+            <button class="download-button" id="download-button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+              ><span>Tải mã QR</span>
+            </button>
+            <p class="export-hint" id="export-hint">
+              Ảnh sắc nét, sẵn sàng để in và chia sẻ.
+            </p>
+          </div>
+          <div class="note">
+            <span class="shield-icon" aria-hidden="true"
+              ><svg viewBox="0 0 24 24">
+                <path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" />
+                <path d="m8 12 3 3 5-6" /></svg
+            ></span>
+            <div>
+              <strong>Tạo một lần, sử dụng lâu dài</strong>
+              <p>
+                Mã QR tĩnh không có ngày hết hạn. Hãy duy trì website đích để
+                khách luôn truy cập được.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer>
+        <span>Được tạo cho những kết nối bền lâu.</span
+        ><span>Nội dung và logo được xử lý ngay trên trình duyệt.</span>
+      </footer>
+    </main>
+
+    <dialog id="help-dialog">
+      <div class="dialog-heading">
+        <h2>Tạo mã QR trong vài bước</h2>
+        <button
+          id="close-help"
+          class="close-button"
+          aria-label="Đóng hướng dẫn"
+        >
+          ×
+        </button>
+      </div>
+      <ol>
+        <li>Nhập đường dẫn website hoặc nội dung văn bản.</li>
+        <li>Chọn kiểu dáng, màu đậm và thêm logo của bạn.</li>
+        <li>Tải PNG để chia sẻ hoặc SVG để in ở mọi kích thước.</li>
+        <li>
+          Quét thử bằng điện thoại trước khi in hàng loạt. Khi in, giữ cả phần
+          nền trắng quanh mã.
+        </li>
+      </ol>
+      <p>
+        Mã chứa trực tiếp nội dung đã nhập và không có thời hạn sử dụng. Để đổi
+        đường dẫn sau khi tải, hãy tạo và tải mã mới.
+      </p>
+      <button class="download-button" id="help-done">Đã hiểu</button>
+    </dialog>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </body>
+</html>
